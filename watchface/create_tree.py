@@ -1,6 +1,3 @@
-start_hours = 490_885 # 1 January 2026
-
-
 tzs = {}
 
 for line in open("expression.csv").read().split("\n"):
@@ -20,6 +17,7 @@ def do(lo, hi):
     right = do(mid + 1, hi)
     return f"([HOURS_SINCE_EPOCH] &lt;= {mid} ? {left} : {right})"
 
-expression = do(490885, 490885+8765)#621956)
+expression = do(499000, 499000+672+8765) # + 4 weeks + 1 year
+# expression = expression.replace("/", "&#10;")
 expression = f"<Parameter expression=\"{expression}\" />"
 open("expression_tree.txt", "w").write(expression)
